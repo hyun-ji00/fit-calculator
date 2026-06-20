@@ -1,0 +1,1007 @@
+/* GreenFit CSS - Eco/Healthy Design Theme Style sheet */
+
+/* ==========================================
+   1. Design Tokens (Variables)
+   ========================================== */
+:root {
+  /* Colors */
+  --bg-primary: #FAF9F6;       /* Warm White */
+  --bg-secondary: #F3EFE9;     /* Warm Light Sand */
+  --bg-card: #FFFFFF;          /* Pure White for Cards */
+  
+  --color-primary: #5F8575;     /* Sage Green */
+  --color-primary-hover: #4D6D60;
+  --color-primary-light: #E8F0ED; /* Light Green Tint */
+  --color-primary-border: #D1DFDA;
+  
+  --color-accent: #E76F51;      /* Soft Terracotta Orange (Fire/Calorie) */
+  --color-accent-hover: #D65A3C;
+  --color-accent-light: #FBECE8;
+  
+  /* BMI Status Colors (Harmonious, Soft) */
+  --bmi-underweight: #7FA8D1;   /* Soft Blue */
+  --bmi-normal: #81B69D;        /* Soft Healthy Green */
+  --bmi-overweight: #E9B44C;    /* Warm Amber/Yellow */
+  --bmi-obese: #D96B6B;         /* Soft Red */
+  
+  --color-text: #2C3531;        /* Dark Charcoal (Typography) */
+  --color-text-light: #6C7A72;  /* Muted Grey Green */
+  --color-border: #E4DFD5;      /* Soft Sand Grey border */
+  --color-error: #E07A5F;       /* Muted Coral Red for Errors */
+  
+  /* Fonts */
+  --font-main: 'Noto Sans KR', sans-serif;
+  --font-numeric: 'Outfit', sans-serif;
+  
+  /* Shadow & Transitions */
+  --shadow-sm: 0 2px 8px rgba(95, 133, 117, 0.05);
+  --shadow-md: 0 8px 24px rgba(95, 133, 117, 0.08);
+  --shadow-lg: 0 16px 40px rgba(95, 133, 117, 0.12);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s ease;
+}
+
+/* ==========================================
+   2. Reset & Global Styles
+   ========================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-primary);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Typography Custom Rules */
+h1, h2, h3, h4 {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ==========================================
+   3. Header Styling
+   ========================================== */
+.app-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  animation: fadeInDown 0.6s ease-out;
+}
+
+.app-header .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.app-header .logo-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--color-primary);
+}
+
+.app-header h1 {
+  font-family: var(--font-numeric);
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.app-header h1 span {
+  color: var(--color-primary);
+}
+
+.app-header .subtitle {
+  font-size: 1.05rem;
+  color: var(--color-text-light);
+  font-weight: 400;
+}
+
+/* ==========================================
+   4. Layout Structure (Grid)
+   ========================================== */
+.app-main {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .app-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   5. Card Components
+   ========================================== */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 2.2rem;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-smooth);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.8rem;
+  border-bottom: 1px solid var(--bg-secondary);
+  padding-bottom: 1rem;
+}
+
+.card-header h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.card-title-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--color-primary);
+}
+
+/* ==========================================
+   6. Form & Inputs
+   ========================================== */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+}
+
+/* Gender Selector (Radio Card Style) */
+.gender-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.gender-option {
+  cursor: pointer;
+}
+
+.gender-option input[type="radio"] {
+  display: none;
+}
+
+.gender-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--bg-primary);
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
+  padding: 0.8rem;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+}
+
+.gender-box svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-text-light);
+  transition: var(--transition-smooth);
+}
+
+.gender-option input[type="radio"]:checked + .gender-box {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.gender-option input[type="radio"]:checked + .gender-box svg {
+  color: var(--color-primary);
+  transform: scale(1.1);
+}
+
+/* Form inputs & grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 500px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 0.8rem 2.2rem 0.8rem 0.9rem;
+  font-family: var(--font-numeric);
+  font-size: 1.1rem;
+  font-weight: 500;
+  background-color: var(--bg-primary);
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+/* Hide Spin Buttons */
+.input-wrapper input[type=number]::-webkit-inner-spin-button, 
+.input-wrapper input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+.input-wrapper input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.input-unit {
+  position: absolute;
+  right: 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+}
+
+.input-wrapper input:focus {
+  border-color: var(--color-primary);
+  background-color: var(--bg-card);
+  box-shadow: 0 0 0 3px rgba(95, 133, 117, 0.15);
+}
+
+.input-wrapper input.invalid {
+  border-color: var(--color-error);
+  background-color: #FDF5F2;
+}
+
+.error-message {
+  display: none;
+  font-size: 0.8rem;
+  color: var(--color-error);
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+
+.error-message.visible {
+  display: block;
+  animation: shake 0.3s ease-in-out;
+}
+
+/* Dropdown styling */
+.select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.select-wrapper select {
+  width: 100%;
+  padding: 0.8rem 2.5rem 0.8rem 0.9rem;
+  background-color: var(--bg-primary);
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
+  outline: none;
+  appearance: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.select-wrapper select:focus {
+  border-color: var(--color-primary);
+  background-color: var(--bg-card);
+  box-shadow: 0 0 0 3px rgba(95, 133, 117, 0.15);
+}
+
+.select-arrow {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.select-arrow svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--color-text-light);
+}
+
+/* Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  width: 100%;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  padding: 1.1rem;
+  box-shadow: 0 4px 12px rgba(95, 133, 117, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: 0 6px 18px rgba(95, 133, 117, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.btn-secondary-danger {
+  background-color: #F8EDED;
+  color: #C85A5A;
+  border: 1px solid #ECD8D8;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  width: auto;
+}
+
+.btn-secondary-danger:hover {
+  background-color: #F5E0E0;
+  color: #B24545;
+  border-color: #DFBABA;
+}
+
+.btn-sm {
+  border-radius: 8px;
+}
+
+/* ==========================================
+   7. Results Layout & Styles
+   ========================================== */
+.result-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.result-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-grow: 1;
+  padding: 2rem;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.placeholder-icon {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  padding: 1.2rem;
+  border-radius: 50%;
+  margin-bottom: 1.2rem;
+}
+
+.placeholder-icon svg {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.result-placeholder h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.6rem;
+}
+
+.result-placeholder p {
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+  max-width: 350px;
+}
+
+.result-content {
+  animation: slideUpFade 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Metrics Dashboard */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.2rem;
+  margin-bottom: 1.8rem;
+}
+
+@media (max-width: 600px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.metric-box {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  margin-bottom: 0.4rem;
+}
+
+.metric-value-container {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.metric-number {
+  font-family: var(--font-numeric);
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-text);
+}
+
+.metric-number.highlight {
+  color: var(--color-accent);
+}
+
+.metric-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  background-color: var(--color-border);
+  color: var(--color-text);
+  margin-left: 0.2rem;
+}
+
+/* Custom BMI gauge bar */
+.bmi-gauge-container {
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+.bmi-gauge-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background-color: var(--color-border);
+  display: flex;
+  margin-bottom: 0.5rem;
+}
+
+.gauge-segment {
+  height: 100%;
+}
+
+.gauge-segment:first-child {
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+
+.gauge-segment:last-child {
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+.segment-under { width: 35%; background-color: var(--bmi-underweight); }
+.segment-normal { width: 30%; background-color: var(--bmi-normal); }
+.segment-over { width: 15%; background-color: var(--bmi-overweight); }
+.segment-obese { width: 20%; background-color: var(--bmi-obese); }
+
+/* Gauge Pin */
+.gauge-pin {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pin-head {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--color-text);
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  z-index: 2;
+}
+
+.pin-line {
+  width: 2px;
+  height: 12px;
+  background-color: var(--color-text);
+  margin-top: -2px;
+}
+
+.bmi-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text-light);
+  padding: 0 0.1rem;
+}
+
+/* Calorie Box Detail */
+.calorie-box {
+  border-left: 4px solid var(--color-accent);
+}
+
+.calorie-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metric-unit {
+  font-family: var(--font-numeric);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text-light);
+}
+
+.metric-desc {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  line-height: 1.4;
+  margin-top: auto;
+}
+
+/* Tooltip */
+.tooltip-container {
+  position: relative;
+  cursor: help;
+  display: inline-flex;
+}
+
+.tooltip-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-text-light);
+}
+
+.tooltip-text {
+  visibility: hidden;
+  width: 200px;
+  background-color: var(--color-text);
+  color: #FFFFFF;
+  text-align: left;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  position: absolute;
+  z-index: 10;
+  bottom: 125%;
+  right: 0;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 0.3s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.tooltip-container:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Diet/Nutrition Plan Section */
+.diet-section {
+  border-top: 1px dashed var(--color-border);
+  padding-top: 1.5rem;
+}
+
+.diet-header h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.diet-subtitle {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  margin-bottom: 1.2rem;
+}
+
+/* Goal Tabs */
+.diet-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--color-border);
+  padding: 0.3rem;
+  border-radius: 12px;
+  margin-bottom: 1.4rem;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 0.6rem;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-light);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.tab-btn:hover {
+  color: var(--color-text);
+}
+
+.tab-btn.active {
+  background-color: var(--bg-card);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Target summary values */
+.goal-summary {
+  background-color: var(--color-primary-light);
+  border: 1px solid var(--color-primary-border);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.goal-calories {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.goal-calories .label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-right: 0.5rem;
+}
+
+.goal-calories .value {
+  font-family: var(--font-numeric);
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.goal-calories .unit {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.goal-desc {
+  font-size: 0.8rem;
+  color: var(--color-primary-hover);
+  font-weight: 500;
+}
+
+/* Macro progress bars */
+.macro-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.macro-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.macro-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.macro-grams {
+  font-family: var(--font-numeric);
+  color: var(--color-text);
+}
+
+.macro-progress-bg {
+  height: 8px;
+  background-color: var(--bg-secondary);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.macro-progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carb-fill { background-color: #E9C46A; }     /* Soft Yellow for Carbs */
+.protein-fill { background-color: #E76F51; }  /* Soft Red for Protein */
+.fat-fill { background-color: #2A9D8F; }      /* Soft Teal for Fat */
+
+.macro-tip {
+  font-size: 0.72rem;
+  color: var(--color-text-light);
+  text-align: right;
+}
+
+/* ==========================================
+   8. History Section (Bottom)
+   ========================================== */
+.history-section {
+  margin-bottom: 2.5rem;
+}
+
+.history-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr;
+  gap: 2.2rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .history-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* Chart */
+.chart-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-header {
+  margin-bottom: 1rem;
+}
+
+.chart-header h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.chart-info {
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+.chart-wrapper {
+  position: relative;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 1.2rem;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.no-chart-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-primary);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  transition: opacity 0.3s ease;
+  z-index: 5;
+}
+
+.no-chart-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.no-data-icon {
+  width: 3rem;
+  height: 3rem;
+  color: var(--color-text-light);
+  margin-bottom: 0.8rem;
+  opacity: 0.6;
+}
+
+.no-chart-overlay p {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  max-width: 260px;
+}
+
+/* Table */
+.table-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.table-header h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.table-wrapper {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  min-height: 280px;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.history-table th {
+  background-color: var(--bg-primary);
+  color: var(--color-text-light);
+  font-weight: 700;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.history-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--bg-primary);
+  vertical-align: middle;
+  font-weight: 500;
+}
+
+.history-table tr:last-child td {
+  border-bottom: none;
+}
+
+.history-table tbody tr:hover {
+  background-color: var(--color-primary-light);
+}
+
+/* Numbers in table should use clean font */
+.history-table td.num {
+  font-family: var(--font-numeric);
+  font-weight: 600;
+}
+
+.no-table-overlay {
+  display: none;
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+  background-color: var(--bg-card);
+  border-radius: 16px;
+}
+
+.no-table-overlay.visible {
+  display: flex;
+}
+
+/* ==========================================
+   9. Footer
+   ========================================== */
+.app-footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  margin-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.5rem;
+}
+
+/* ==========================================
+   10. Animations Keyframes
+   ========================================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}

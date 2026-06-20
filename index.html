@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="개인별 맞춤형 BMI 비만도 측정 및 일일 권장 칼로리(TDEE) 계산기. 목표별 탄단지 비율과 과거 기록 그래프 추이 기능 제공.">
+  <title>GreenFit - BMI 및 하루 권장 칼로리 계산기</title>
+  
+  <!-- Google Fonts: Noto Sans KR (Korean), Outfit (Numbers & UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+          <path d="M12 6c-3.31 0-6 2.69-6 6 0 1.66.67 3.16 1.76 4.24l1.42-1.42C8.43 14.07 8 13.09 8 12c0-2.21 1.79-4 4-4s4 1.79 4 4c0 1.09-.43 2.07-1.18 2.82l1.42 1.42C17.33 15.16 18 13.66 18 12c0-3.31-2.69-6-6-6z"/>
+          <circle cx="12" cy="12" r="2"/>
+        </svg>
+        <h1><span>Green</span>Fit</h1>
+      </div>
+      <p class="subtitle">건강한 삶의 시작, 신체 정보 분석 및 맞춤 영양 가이드</p>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="app-main">
+      <!-- Input Card -->
+      <section class="card input-card">
+        <div class="card-header">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="card-title-icon">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <h2>신체 정보 입력</h2>
+        </div>
+        
+        <form id="healthForm" novalidate>
+          <!-- Gender Select -->
+          <div class="form-group">
+            <label class="form-label">성별</label>
+            <div class="gender-selector">
+              <label class="gender-option">
+                <input type="radio" name="gender" value="male" checked>
+                <div class="gender-box">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="10" cy="14" r="5"/>
+                    <path d="M19 5l-5.4 5.4M19 5h-5M19 5v5"/>
+                  </svg>
+                  <span>남성</span>
+                </div>
+              </label>
+              <label class="gender-option">
+                <input type="radio" name="gender" value="female">
+                <div class="gender-box">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="9" r="6"/>
+                    <path d="M12 15v6M9 18h6"/>
+                  </svg>
+                  <span>여성</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Age, Height, Weight Grid -->
+          <div class="form-grid">
+            <!-- Age -->
+            <div class="form-group">
+              <label for="age" class="form-label">나이</label>
+              <div class="input-wrapper">
+                <input type="number" id="age" min="1" max="120" placeholder="예: 30" required>
+                <span class="input-unit">세</span>
+              </div>
+              <span class="error-message" id="ageError">나이를 입력해주세요.</span>
+            </div>
+
+            <!-- Height -->
+            <div class="form-group">
+              <label for="height" class="form-label">신장 (키)</label>
+              <div class="input-wrapper">
+                <input type="number" id="height" min="50" max="250" placeholder="예: 175" required>
+                <span class="input-unit">cm</span>
+              </div>
+              <span class="error-message" id="heightError">올바른 신장을 입력해주세요.</span>
+            </div>
+
+            <!-- Weight -->
+            <div class="form-group">
+              <label for="weight" class="form-label">체중 (몸무게)</label>
+              <div class="input-wrapper">
+                <input type="number" id="weight" min="10" max="300" placeholder="예: 70" required>
+                <span class="input-unit">kg</span>
+              </div>
+              <span class="error-message" id="weightError">올바른 체중을 입력해주세요.</span>
+            </div>
+          </div>
+
+          <!-- Activity Level -->
+          <div class="form-group">
+            <label for="activity" class="form-label">활동량</label>
+            <div class="select-wrapper">
+              <select id="activity" required>
+                <option value="1.2">거의 운동 안 함 (사무직, 활동 거의 없음)</option>
+                <option value="1.375" selected>가벼운 활동 (주 1~3회 가벼운 운동)</option>
+                <option value="1.55">보통 활동 (주 3~5회 적당한 활동 및 운동)</option>
+                <option value="1.725">적극적인 활동 (주 6~7회 강도 높은 운동)</option>
+                <option value="1.9">매우 적극적인 활동 (육체 노동 또는 전문 운동선수)</option>
+              </select>
+              <div class="select-arrow">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calculate Button -->
+          <button type="submit" class="btn btn-primary" id="btnCalculate">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <span>분석 및 계산하기</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Result Card -->
+      <section class="card result-card" id="resultCard">
+        <!-- Placeholder State -->
+        <div class="result-placeholder" id="resultPlaceholder">
+          <div class="placeholder-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <h3>분석 대기 중</h3>
+          <p>왼쪽 카드에 신체 정보를 입력하고 버튼을 누르시면 실시간 비만도와 맞춤 권장 영양 가이드라인을 알려 드립니다.</p>
+        </div>
+
+        <!-- Result Content (Hidden by default, shown via JS class) -->
+        <div class="result-content hidden" id="resultContent">
+          <div class="card-header">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="card-title-icon">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+            <h2>신체 분석 결과</h2>
+          </div>
+
+          <!-- Quick Metrics (BMI & TDEE) -->
+          <div class="metrics-grid">
+            <!-- BMI Metric -->
+            <div class="metric-box">
+              <span class="metric-label">나의 BMI 지수</span>
+              <div class="metric-value-container">
+                <span class="metric-number" id="bmiVal">0.0</span>
+                <span class="metric-badge" id="bmiStatus">정상</span>
+              </div>
+              
+              <!-- BMI Gauge Visualization -->
+              <div class="bmi-gauge-container">
+                <div class="bmi-gauge-bar">
+                  <div class="gauge-segment segment-under" title="저체중 (<18.5)"></div>
+                  <div class="gauge-segment segment-normal" title="정상 (18.5~22.9)"></div>
+                  <div class="gauge-segment segment-over" title="과체중 (23~24.9)"></div>
+                  <div class="gauge-segment segment-obese" title="비만 (>=25)"></div>
+                  
+                  <!-- Indicator Pin -->
+                  <div class="gauge-pin" id="gaugePin" style="left: 0%;">
+                    <div class="pin-head"></div>
+                    <div class="pin-line"></div>
+                  </div>
+                </div>
+                <div class="bmi-scale-labels">
+                  <span>저체중</span>
+                  <span>정상</span>
+                  <span>과체중</span>
+                  <span>비만</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Calorie Metric -->
+            <div class="metric-box calorie-box">
+              <div class="calorie-header">
+                <span class="metric-label">하루 권장 칼로리 (TDEE)</span>
+                <div class="tooltip-container">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tooltip-icon">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="16" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                  </svg>
+                  <span class="tooltip-text">기초대사량(BMR)에 활동 계수를 곱해 구한 하루 일상생활 유지에 소비하는 총에너지량입니다.</span>
+                </div>
+              </div>
+              <div class="metric-value-container">
+                <span class="metric-number highlight" id="tdeeVal">0</span>
+                <span class="metric-unit">kcal</span>
+              </div>
+              <p class="metric-desc">현재 체중을 온전히 유지하는 데 필요한 기본 소비량입니다.</p>
+            </div>
+          </div>
+
+          <!-- Calorie Adjustment & Macros -->
+          <div class="diet-section">
+            <div class="diet-header">
+              <h3>목표별 권장 칼로리 & 탄단지 비율</h3>
+              <p class="diet-subtitle">원하시는 체중 관리 목표를 선택하여 최적화된 영양 성분 비율을 확인하세요.</p>
+            </div>
+
+            <!-- Target Tabs -->
+            <div class="diet-tabs">
+              <button type="button" class="tab-btn active" data-goal="maintain">
+                <span>체중 유지</span>
+              </button>
+              <button type="button" class="tab-btn" data-goal="diet">
+                <span>체중 감량 (다이어트)</span>
+              </button>
+              <button type="button" class="tab-btn" data-goal="bulk">
+                <span>체중 증량 (벌크업)</span>
+              </button>
+            </div>
+
+            <!-- Target Summary -->
+            <div class="goal-summary">
+              <div class="goal-calories">
+                <span class="label">목표 칼로리</span>
+                <span class="value" id="goalCalVal">0</span>
+                <span class="unit">kcal/하루</span>
+              </div>
+              <p class="goal-desc" id="goalDesc">현재 상태를 일정하게 안정적으로 유지하기 위해 권장하는 식단 열량입니다.</p>
+            </div>
+
+            <!-- Macro Bars -->
+            <div class="macro-bars">
+              <!-- Carbs -->
+              <div class="macro-item">
+                <div class="macro-info">
+                  <span class="macro-name">🌾 탄수화물 (<span id="carbPct">50</span>%)</span>
+                  <span class="macro-grams" id="carbGrams">0g</span>
+                </div>
+                <div class="macro-progress-bg">
+                  <div class="macro-progress-fill carb-fill" id="carbBar" style="width: 50%;"></div>
+                </div>
+              </div>
+
+              <!-- Protein -->
+              <div class="macro-item">
+                <div class="macro-info">
+                  <span class="macro-name">🍗 단백질 (<span id="proteinPct">20</span>%)</span>
+                  <span class="macro-grams" id="proteinGrams">0g</span>
+                </div>
+                <div class="macro-progress-bg">
+                  <div class="macro-progress-fill protein-fill" id="proteinBar" style="width: 20%;"></div>
+                </div>
+              </div>
+
+              <!-- Fat -->
+              <div class="macro-item">
+                <div class="macro-info">
+                  <span class="macro-name">🥑 지방 (<span id="fatPct">30</span>%)</span>
+                  <span class="macro-grams" id="fatGrams">0g</span>
+                </div>
+                <div class="macro-progress-bg">
+                  <div class="macro-progress-fill fat-fill" id="fatBar" style="width: 30%;"></div>
+                </div>
+              </div>
+            </div>
+            
+            <p class="macro-tip">* 탄수화물/단백질은 1g당 4kcal, 지방은 1g당 9kcal로 환산하여 산출되었습니다.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- History & Analysis Section -->
+    <section class="card history-section">
+      <div class="card-header">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="card-title-icon">
+          <path d="M3 3v18h18"/>
+          <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/>
+        </svg>
+        <h2>나의 건강 추이 분석 및 기록</h2>
+      </div>
+
+      <div class="history-grid">
+        <!-- Chart Area -->
+        <div class="chart-container">
+          <div class="chart-header">
+            <h3>체중 및 BMI 트렌드</h3>
+            <span class="chart-info">최근 최대 10개의 데이터만 연동되어 추세를 그립니다.</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="healthTrendChart"></canvas>
+            <div id="noChartData" class="no-chart-overlay">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="no-data-icon">
+                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+                <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+              </svg>
+              <p>기록된 이력이 없습니다. 신체 정보 입력 후 계산을 하시면 그래프에 데이터가 추적됩니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table Area -->
+        <div class="table-container">
+          <div class="table-header">
+            <h3>저장된 분석 기록</h3>
+            <button type="button" class="btn btn-secondary-danger btn-sm" id="btnClearAll">전체 기록 삭제</button>
+          </div>
+          <div class="table-wrapper">
+            <table class="history-table" id="historyTable">
+              <thead>
+                <tr>
+                  <th>측정일</th>
+                  <th>신장/체중</th>
+                  <th>성별/나이</th>
+                  <th>BMI 지수</th>
+                  <th>하루 권장 (TDEE)</th>
+                  <th>관리</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <!-- Records injected via JS -->
+              </tbody>
+            </table>
+            <div id="noTableData" class="no-table-overlay">
+              데이터가 없어서 표를 채울 수 없습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 GreenFit. All rights reserved. 본 정보는 의료적 진단이나 조언을 대신하지 않으며 일반 계산 공식에 기반합니다.</p>
+    </footer>
+  </div>
+
+  <!-- JavaScript Link -->
+  <script src="main.js"></script>
+</body>
+</html>
